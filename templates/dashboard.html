@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ username }}!</h2>
+<p style="font-size:14px;color:#555;">You are securely logged in.</p>
+
+{% if totp_enabled %}
+  <p style="font-size:14px;color:#166534;">✔ Two-Factor Authentication is enabled.</p>
+{% else %}
+  <a href="{{ url_for('enable_2fa') }}"><button type="button">Enable Two-Factor Authentication</button></a>
+{% endif %}
+
+<div class="links" style="margin-top:20px;">
+  <a href="{{ url_for('logout') }}">Log Out</a>
+</div>
+{% endblock %}
